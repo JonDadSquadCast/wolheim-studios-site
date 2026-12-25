@@ -64,48 +64,27 @@
     }
   }
 
-  // Hero lines: they part around the pointer and spring back, like strings. Same maths as build.py.
-  if (!still) {
-    const svg = $('#lines'), art = svg.parentElement, paths = $$('.fan path', svg);
-    const X0 = 620, Y0 = 230, PEN = 8, STEPS = 44;
-    const lines = paths.map((el, i) => {
-      const k = i / (paths.length - 1), a = Y0 + (k - .5) * (PEN - 1.4), y = 12 + k * 436, pts = [];
-      for (let s = 0; s <= STEPS; s++) {
-        const t = s / STEPS, u = 1 - t, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-        pts.push([u * u * u * (X0 - 1) + b * (X0 + 190) + c * (X0 + 330) + d * 1470, (u * u * u + b) * a + (c + d) * y]);
-      }
-      return { el, pts, rest: el.getAttribute('d'), moved: false };
+  // The people rise a little as the pointer passes, like a crowd doing the wave.
+  if (!still) for (const art of $$('.art')) {
+    const svg = $('svg', art), people = $$('.pp', svg).map(g => {
+      const m = g.parentElement.getAttribute('transform') ? 1440 - g.dataset.x : +g.dataset.x;
+      return { el: g.firstElementChild, x: m, y: 0, v: 0, last: 0 };
     });
-    let ready = false, on = false, frame = 0, x = 0, y = 0, tx = 0, ty = 0, pull = 0, speed = 0;
-    lines[0].el.addEventListener('animationend', () => { ready = true; }, { once: true });
-    const place = e => {
-      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-      tx = p.x; ty = p.y;
-      if (!on && Math.abs(pull) < .05) { x = tx; y = ty; }
-    };
+    let x = null, frame = 0;
     const step = () => {
-      x += (tx - x) * .2; y += (ty - y) * .2;
-      speed = (speed + ((on ? 1 : 0) - pull) * .09) * .84; pull += speed;
-      const idle = !on && Math.abs(pull) < .004 && Math.abs(speed) < .004;
-      for (const l of lines) {
-        let d = '', most = 0;
-        const q = idle ? null : l.pts.map(([px, py]) => {
-          const gx = (px - x) / 130, near = Math.min(1, Math.max(0, (px - 690) / 160));
-          const dy = py - y, off = pull * near * Math.exp(-gx * gx) * 62 * Math.tanh(dy / 16) * Math.exp(-Math.abs(dy) / 80);
-          most = Math.max(most, Math.abs(off));
-          return [px, py + off];
-        });
-        if (q && most > .15) {
-          d = `M${q[0][0]} ${q[0][1].toFixed(1)}`;
-          for (let i = 1; i < q.length - 1; i++) d += `Q${q[i][0].toFixed(1)} ${q[i][1].toFixed(1)} ${((q[i][0] + q[i + 1][0]) / 2).toFixed(1)} ${((q[i][1] + q[i + 1][1]) / 2).toFixed(1)}`;
-          l.el.setAttribute('d', d + `L${q[STEPS][0]} ${q[STEPS][1].toFixed(1)}`); l.moved = true;
-        } else if (l.moved) { l.el.setAttribute('d', l.rest); l.moved = false; }
+      let busy = false;
+      for (const p of people) {
+        const d = x === null ? 9 : (p.x - x) / 95, goal = -26 * Math.exp(-d * d);
+        p.v = (p.v + (goal - p.y) * .07) * .8; p.y += p.v;
+        if (Math.abs(p.v) > .02 || Math.abs(goal - p.y) > .05) busy = true; else p.y = goal;
+        if (Math.abs(p.y - p.last) > .03 || !busy) { p.el.setAttribute('transform', `translate(0 ${p.y.toFixed(2)})`); p.last = p.y; }
       }
-      frame = idle ? 0 : requestAnimationFrame(step);
+      frame = busy ? requestAnimationFrame(step) : 0;
     };
-    const touch = e => { if (!ready) return; place(e); on = true; if (!frame) frame = requestAnimationFrame(step); };
-    art.addEventListener('pointermove', touch, { passive: true });
-    art.addEventListener('pointerdown', touch, { passive: true });
-    for (const n of ['pointerleave', 'pointerup', 'pointercancel']) art.addEventListener(n, e => { if (n === 'pointerleave' || e.pointerType !== 'mouse') on = false; });
+    const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+    const move = e => { x = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x; go(); };
+    art.addEventListener('pointermove', move, { passive: true });
+    art.addEventListener('pointerdown', move, { passive: true });
+    for (const n of ['pointerleave', 'pointerup', 'pointercancel']) art.addEventListener(n, e => { if (n === 'pointerleave' || e.pointerType !== 'mouse') { x = null; go(); } });
   }
 }
