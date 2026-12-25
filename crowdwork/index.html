@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crowdwork: a crew behind you while you sell live</title>
+<meta name="claude:search" content="Waiting list page for Crowdwork, a tool for people who sell live on video. Visitors try three small demos (a buyer celebration, a line to say, a saved moment) and leave an email. Warm off-white page with a plum crowd and one person lit in gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Crowdwork is for people who sell live. It celebrates every buyer, gives you something to say, and saves the big moments. Join the waiting list.">
+<meta name="theme-color" content="#F7F3F1">
+<link rel="canonical" href="https://www.wolheimstudios.com/crowdwork/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.wolheimstudios.com/crowdwork/">
+<meta property="og:title" content="A crew that works behind you while you sell">
+<meta property="og:description" content="Crowdwork is for people who sell live. Join the waiting list.">
+<meta property="og:image" content="https://www.wolheimstudios.com/crowdwork/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top wrap">
+  <a class="logo" href="#main" aria-label="Crowdwork"><img src="img/crowdwork-logo.svg" alt="Crowdwork" width="198" height="45"></a>
+  <a class="btn small" href="#join">Join the list</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>A crew that works behind you while you sell.</h1>
+    <div class="lede">
+      <p>Crowdwork is for people who sell live. It celebrates every buyer, gives you something to say, and saves the big moments, so you can keep your hands and your head in the show.</p>
+      <form class="join" name="waitlist" method="POST" action="https://wolheim-studios-forms.netlify.app/join" novalidate>
+        <input type="hidden" name="placed" value="top">
+        <p class="trap"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+        <label for="email-top">Your email</label>
+        <div class="row">
+          <input id="email-top" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="msg-top">
+          <button class="btn" type="submit">Join the waiting list</button>
+        </div>
+        <p class="msg" id="msg-top" role="status">We’ll email you when there’s a seat. Nothing else.</p>
+      </form>
+    </div>
+  </div>
+  <div class="crowd" id="crowd" aria-hidden="true"><svg></svg><p class="tag"></p></div>
+</section>
+
+<section class="intro wrap">
+  <h2>Live selling is a room full of people and one of you.</h2>
+  <p>You’re opening, pricing, packing and talking, all at once. The person who just bought for the first time is easy to miss. So is the one who came back. Try what a crew would do for you.</p>
+</section>
+
+<section class="demo dusk" aria-labelledby="d1">
+  <div class="wrap two">
+    <div class="say">
+      <h2 id="d1">Every buyer gets their moment</h2>
+      <p>Someone buys, and the whole room finds out. Their name goes up while your hands are still full.</p>
+      <div class="controls">
+        <label for="buyer">Buyer’s name</label>
+        <input id="buyer" maxlength="12" value="Dana" autocomplete="off" spellcheck="false">
+        <fieldset><legend>Your show’s look</legend>
+          <label class="look"><input type="radio" id="look-1" name="look" value="lamp" checked><span>Lamplight</span></label>
+          <label class="look"><input type="radio" id="look-2" name="look" value="pool"><span>Poolside</span></label>
+          <label class="look"><input type="radio" id="look-3" name="look" value="rose"><span>Rosewater</span></label>
+        </fieldset>
+        <button class="btn" id="sell" type="button">Make a sale</button>
+      </div>
+      <p class="status"><b>In use</b> on our own live show today.</p>
+    </div>
+    <div class="phone" id="phone" data-look="lamp">
+      <svg class="set" viewBox="0 0 300 533" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="300" height="533" fill="var(--wall)"/>
+        <path d="M0 0H96V360H0z" fill="var(--wall2)"/>
+        <g fill="var(--shelf)"><rect x="112" y="118" width="188" height="7"/><rect x="112" y="206" width="188" height="7"/></g>
+        <g fill="var(--box)"><rect x="126" y="80" width="34" height="38"/><rect x="164" y="64" width="24" height="54" opacity=".7"/><rect x="236" y="76" width="44" height="42" opacity=".85"/><rect x="132" y="170" width="52" height="36" opacity=".75"/><rect x="250" y="160" width="28" height="46"/></g>
+        <g class="host"><path d="M62 430V340a88 88 0 0 1 176 0v90z" fill="var(--host)"/><circle cx="150" cy="206" r="46" fill="var(--skin)"/></g>
+        <rect y="410" width="300" height="123" fill="var(--table)"/>
+        <g class="parcel"><rect x="104" y="368" width="92" height="66" rx="3" fill="var(--box)"/><path d="M143 368h14v66h-14z" fill="var(--wall)"/></g>
+      </svg>
+      <div class="burst" aria-hidden="true"></div>
+      <p class="shout" role="status"><span class="who"></span><span class="what"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="demo moss" aria-labelledby="d2">
+  <div class="wrap two flip">
+    <div class="say">
+      <h2 id="d2">You always know what to say</h2>
+      <p>Going quiet is the scariest part of going live. When someone worth greeting shows up, you get a line that fits them. Say it, or don’t.</p>
+      <div class="people" id="people" role="group" aria-label="Who just walked in"></div>
+      <p class="status"><b>In testing</b> on our own live show.</p>
+    </div>
+    <div class="cue" id="cue">
+      <p class="cue-who"></p>
+      <blockquote aria-live="polite"></blockquote>
+      <button class="btn line" id="another" type="button">Give me another line</button>
+    </div>
+  </div>
+</section>
+
+<section class="demo clay" aria-labelledby="d3">
+  <div class="wrap">
+    <div class="say wide">
+      <h2 id="d3">The big moments save themselves</h2>
+      <p>Three hours live, and five moments people will ask about. Pick one. You get the clip, the buyer and the time, ready to share or to settle a question.</p>
+    </div>
+    <div class="reel">
+      <div class="track" id="track" role="group" aria-label="Moments from the show"></div>
+      <div class="keep">
+        <div class="clip"><svg viewBox="0 0 400 300" aria-hidden="true" id="clip"></svg></div>
+        <div class="slip" aria-live="polite">
+          <h3 id="k-item"></h3>
+          <dl><div><dt>Opened for</dt><dd id="k-for"></dd></div><div><dt>On camera at</dt><dd id="k-at"></dd></div><div><dt>What happened</dt><dd id="k-note"></dd></div></dl>
+          <button class="btn line" id="play" type="button">Play the moment</button>
+        </div>
+      </div>
+    </div>
+    <p class="status"><b>Being built</b> now.</p>
+  </div>
+</section>
+
+<section class="last" id="join">
+  <div class="wrap two">
+    <div>
+      <h2>From your first show to your <span class="nb">full-time</span> business.</h2>
+      <p>We sell live too, and we’re building the crew we wished we had. We’ll open it to a small number of sellers at a time.</p>
+    </div>
+    <form class="join" name="waitlist" method="POST" action="https://wolheim-studios-forms.netlify.app/join" novalidate>
+      <input type="hidden" name="placed" value="bottom">
+      <p class="trap"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+      <label for="email-end">Your email</label>
+      <input id="email-end" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="msg-end">
+      <label for="stage">Where are you with live selling? (optional)</label>
+      <select id="stage" name="stage">
+        <option value="">Choose one</option>
+        <option>Thinking about my first show</option>
+        <option>I go live now and then</option>
+        <option>I go live every week</option>
+        <option>It’s my full-time job</option>
+      </select>
+      <button class="btn gold" type="submit">Join the waiting list</button>
+      <p class="msg" id="msg-end" role="status">We’ll email you when there’s a seat. Nothing else.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <img src="img/crowdwork-mark.svg" alt="" width="36" height="36">
+  <p>Crowdwork is made by <a href="/">Wolheim Studios</a>. Patent pending. The people and sales in these demos are made up.</p>
+  <p>We keep the email you give us so we can write to you about Crowdwork. We don’t sell it or share it for marketing. Reply to any email from us and we’ll delete it. <a href="/privacy/">Privacy</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
