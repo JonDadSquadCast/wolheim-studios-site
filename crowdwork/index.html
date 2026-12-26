@@ -21,7 +21,7 @@
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ebce5ecc">
+<link rel="stylesheet" href="style.css?v=8a031070">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-cue="hero">
@@ -99,6 +99,7 @@
           <button class="btn" type="submit">Get on the list</button>
         </div>
         <p class="msg" id="msg-top" role="status">We’ll email you when there’s a seat. Nothing else.</p>
+        <p class="msg"><a href="#founding">See the 20 founding spots at $4.99 a month</a></p>
       </form>
     </section>
 
@@ -219,13 +220,25 @@
   <dl><div><dt class="st air">On air now</dt><dd>We use it on our own live show.</dd></div><div><dt class="st reh">In rehearsal</dt><dd>It runs on our own show and we’re still tuning it.</dd></div><div><dt class="st next">Up next</dt><dd>Designed, not built yet.</dd></div></dl>
 </section>
 
+<section class="deal" data-cue="founding" id="founding">
+  <div>
+    <p class="job">Founding crew</p>
+    <h2>$4.99 a month, locked in for as long as you stay.</h2>
+  </div>
+  <div class="terms">
+    <p class="big">There are 20 founding spots, for sellers who want in early.</p>
+    <ul><li>Pay nothing today. We don’t ask for a card.</li><li>Your first charge comes only once Crowdwork is working on your own show.</li><li>If we can’t get it running for you, you never pay.</li></ul>
+    <a class="btn" id="claim" href="#join">Put me down for a spot</a>
+    <p class="fine">Asking for a spot isn’t a purchase and doesn’t guarantee one. If more than 20 sellers ask, we’ll email you either way.</p>
+  </div>
+</section>
+
 <section class="last" data-cue="join" id="join">
   <div>
     <h2>Your crew’s in the wings. Call them in.</h2>
     <p class="big">From your first show to your full-time business. We’ll open the doors to a small number of sellers at a time.</p>
   </div>
   <form class="join" name="waitlist" method="POST" action="https://wolheim-studios-forms.netlify.app/join" novalidate>
-    <input type="hidden" name="placed" value="bottom">
     <p class="trap"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
     <label for="email-end">Your email</label>
     <input id="email-end" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" aria-describedby="msg-end">
@@ -237,6 +250,8 @@
       <option>I go live every week</option>
       <option>It’s my full-time job</option>
     </select>
+    <label class="want"><input type="checkbox" id="want" name="placed" value="founding"><span>I want a founding spot at $4.99 a month. I pay nothing now.</span></label>
+    <input type="hidden" name="placed" value="bottom">
     <button class="btn" type="submit">Get on the list</button>
     <p class="msg" id="msg-end" role="status">We’ll email you when there’s a seat. Nothing else.</p>
   </form>
@@ -248,6 +263,6 @@
   <p>We keep the email you give us so we can write to you about Crowdwork. We don’t sell it or share it for marketing. Reply to any email from us and we’ll delete it. <a href="/privacy/">Privacy</a></p>
 </footer>
 
-<script src="script.js?v=45c555ca"></script>
+<script src="script.js?v=13a59fd5"></script>
 </body>
 </html>

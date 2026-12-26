@@ -185,7 +185,7 @@ function go(c) {
   ['solo', 'tape', 'cuts', 'hot', 'full', 'coach', 'bignames', 'warm', 'tuck'].forEach(k => phone.classList.remove(k));
   hold.classList.remove('up'); priv.innerHTML = ''; put(''); burstBox.innerHTML = '';
   figs.forEach(f => { f.classList.remove('all', 'left'); f.style.removeProperty('--fx'); f.style.removeProperty('--fy'); f.style.transitionDelay = '0s'; f.classList.toggle('in', f.dataset.fig === c); });
-  const at = ORDER.indexOf(c); segs.forEach((s, i) => s.classList.toggle('on', i <= at || ['who', 'sheet', 'join', 'foot'].includes(c)));
+  const at = ORDER.indexOf(c); segs.forEach((s, i) => s.classList.toggle('on', i <= at || ['who', 'sheet', 'founding', 'join', 'foot'].includes(c)));
   const s = SCENE[c]; if (!s) return;
   s.in && s.in(); s.act && later(450, () => s.act());
 }
@@ -213,6 +213,8 @@ where();
 /* Open on the show without a crew, then bring them in once. */
 if (cue === 'hero' && !still) { crewOn(false, true); setTimeout(() => { if (!touched && cue === 'hero') crewOn(true, true); else if (!touched) crewOn(true, true); }, 1500); }
 
+$('#claim').addEventListener('click', () => { $('#want').checked = true; });
+
 /* Waiting list */
 $$('form.join').forEach(f => {
   const email = $('[name=email]', f), msg = $('.msg', f), btn = $('[type=submit]', f), hint = msg.textContent;
@@ -227,7 +229,7 @@ $$('form.join').forEach(f => {
       const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
       if (!r.ok) throw r.status;
       f.classList.add('done');
-      say('You’re on the list. We’ll email you when there’s a seat.');
+      say($('#want', f)?.checked ? 'You’re on the list, and we’ve got you down for a founding spot. We’ll email you either way.' : 'You’re on the list. We’ll email you when there’s a seat.');
     } catch {
       btn.disabled = false;
       say('That didn’t go through, so you’re not on the list yet. Check your connection and try again.', true);
