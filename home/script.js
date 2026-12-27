@@ -68,7 +68,7 @@ const SPOTS=[[50,31],[36,63],[62,72.5],[26,15],[74,15],[18,41],[82,41],[26,81],[
 const orbit=$('orbit');KINDS.forEach(([n])=>{const e=document.createElement('span');e.textContent=n;orbit.append(e)});
 const fits=()=>{const w=[3,2,1].slice(0,picks.length),t=w.reduce((a,b)=>a+b,0);return KINDS.map(([n,v],i)=>({n,i,f:picks.length?Math.round(picks.reduce((a,k,j)=>a+v[k]*w[j],0)/t*10):50})).sort((a,b)=>b.f-a.f)};
 const place=()=>{ranked=fits();const spans=orbit.querySelectorAll('span');ranked.forEach((r,k)=>{const e=spans[r.i],on=picks.length&&k<3,[x,y]=SPOTS[k];
-  e.style.left=x+'%';e.style.top=y+'%';e.className=on?'near':'';e.style.opacity=!picks.length?.8:on?1:k<9?.6:.32});
+  e.style.setProperty('--x',x+'%');e.style.setProperty('--y',y+'%');e.className=on?'near':'';e.style.opacity=!picks.length?.8:on?1:k<9?.6:.32});
  orbit.style.setProperty('--on',picks.length?1:0);
  [...$('wants').children].forEach((b,k)=>{const at=picks.indexOf(k);b.setAttribute('aria-pressed',at>=0);b.dataset.n=at>=0?at+1:''});
  $('best').innerHTML=picks.length?`<b>${ranked[0].f}% fit</b> ${ranked[0].n}`:'';
