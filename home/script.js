@@ -81,10 +81,10 @@ const SAY=[['“Because I’m the strongest player here.”',['no','no','no'],['
 $('faces').innerHTML=CREW.map(c=>`<figure data-c="${c}"><img src="/home/cast/${c}.webp" alt="${NAMES[c]}" width="800" height="1069" loading="lazy"><img class="r no" src="/home/cast/${c}-no.webp" alt="" loading="lazy"><img class="r yes" src="/home/cast/${c}-yes.webp" alt="" loading="lazy"><figcaption><b>${NAMES[c]}</b><span></span></figcaption></figure>`).join('');
 let points=0;
 const ask=()=>{[...$('faces').children].forEach(f=>{f.dataset.mood='';f.querySelector('span').textContent=''});$('verdict').hidden=true;$('lines').hidden=false;$('cue').hidden=false};
-SAY.forEach(([line,mood,back,tip])=>{const b=document.createElement('button');b.textContent=line;b.onclick=async()=>{$('lines').hidden=true;$('cue').hidden=true;
- const fs=[...$('faces').children];for(const k of[1,0,2]){fs[k].dataset.mood=mood[k];fs[k].querySelector('span').textContent=back[k];await wait(calm?0:420)}
+SAY.forEach(([line,mood,back,tip])=>{const b=document.createElement('button');b.textContent=line;b.onclick=async()=>{const tall=$('verdict').parentElement.offsetHeight;$('lines').hidden=true;$('cue').hidden=true;
+ const fs=[...$('faces').children],say=$('verdict').parentElement;/* Phones: hold the panel's height and bring the faces into view, so the page doesn't jump. */if(matchMedia('(max-width:820px)').matches){say.style.minHeight=tall+'px';$('faces').scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})}for(const k of[1,0,2]){fs[k].dataset.mood=mood[k];fs[k].querySelector('span').textContent=back[k];await wait(calm?0:420)}
  const yes=mood.filter(m=>m==='yes').length;points=yes===2?260:yes===1?120:40;
- $('votes').textContent=yes>1?`You stay. ${yes} of 3 are with you.`:`You’re going home. ${yes?'Only 1':'None'} of 3 ${yes?'is':'are'} with you.`;$('tip').textContent=tip;$('verdict').hidden=false;$('verdict').querySelector('.btn').focus({preventScroll:true})};$('lines').append(b)});
+ $('votes').textContent=yes>1?`You stay. ${yes} of 3 are with you.`:`You’re going home. ${yes?'Only 1':'None'} of 3 ${yes?'is':'are'} with you.`;$('tip').textContent=tip;say.style.minHeight='';$('verdict').hidden=false;$('verdict').querySelector('.btn').focus({preventScroll:true})};$('lines').append(b)});
 $('redo').onclick=()=>{ask();$('lines').firstChild.focus({preventScroll:true})};
 const SQUAD=[['Priya',1240,'sent in her first tape'],['Marcus',1105,'on a 21-day streak'],['Mei',980,'coaching Dell on puzzles'],['Dell',860,'did the obstacle course']];
 const rise=()=>{const mine=900+points,all=[...SQUAD.map(([n,p,t])=>({n,p,t})),{n:'You',p:mine,t:points?'faced the vote today':'new to the squad'}].sort((a,b)=>b.p-a.p),me=all.findIndex(x=>x.n==='You')+1;
