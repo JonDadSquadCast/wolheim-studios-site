@@ -146,6 +146,7 @@ cv.addEventListener('pointercancel',()=>held=null);
 const go=(n,focus)=>{season.dataset.step=n;season.querySelectorAll('.act').forEach(a=>a.hidden=a.dataset.act!=n);season.querySelectorAll('.steps button').forEach(b=>b.dataset.go==n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(n==2)chart();if(n==3)ask();if(n==4)rise();if(n==1&&focus){picks=[];points=0;place()}
  if(focus){const r=season.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)season.scrollIntoView({block:'start',behavior:calm?'instant':'smooth'});season.querySelector(`[data-act="${n}"] h3`).focus({preventScroll:true})}};
 season.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});place();go(1);
+/* wolheimstudios.com/#skills opens straight on the map */if(location.hash==='#skills')addEventListener('load',()=>go(2,true));
 }
 /* ---------- Product logos play when they come into view, and again when you point at them ---------- */
 {const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting||e.boundingClientRect.top<0)),{threshold:.35});
