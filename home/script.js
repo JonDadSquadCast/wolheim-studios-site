@@ -60,7 +60,7 @@ const crew=async()=>{see();game.dataset.mode='ai';$('who').textContent='You, wit
  await wait(900);end('12 of 12. And you only did the human part.',alone==null?'You talked to three people. The crew handled the rest.':`Alone, you caught ${alone}. The crew handled the rest while you talked to three people.`,'Play again',solo)};
 next=solo;$('go').onclick=()=>next();$('skip').onclick=crew;
 
-/* ---------- Unpaused: a season in three steps ---------- */
+/* ---------- Unpaused: a season in four steps ---------- */
 const season=$('season'),WANTS=['Money','Fame','Love','Adventure','Victory','Craft'];
 const KINDS=[['Island survival',[8,6,1,9,10,2]],['Dating villa',[3,9,10,5,3,1]],['Cooking contest',[6,5,1,2,7,10]],['Obstacle course',[6,5,0,6,10,4]],['Big-money game',[10,4,0,3,7,2]],['Trivia champion',[8,4,0,1,9,7]],['Race around the world',[9,6,2,10,8,2]],['Talent stage',[5,10,1,3,6,9]],['Strategy house',[7,8,3,3,10,2]],['Baking tent',[1,5,1,1,5,10]],['Singing contest',[6,10,1,2,7,10]],['Dating with a twist',[2,8,9,6,3,1]],['Wilderness alone',[9,4,0,10,8,6]],['Couples contest',[6,7,8,6,7,2]],['Home makeover',[3,5,1,2,4,9]],['Spy and deduction',[7,6,1,7,9,5]]];
 let picks=[],ranked=[];
@@ -90,7 +90,60 @@ const SQUAD=[['Priya',1240,'sent in her first tape'],['Marcus',1105,'on a 21-day
 const rise=()=>{const mine=900+points,all=[...SQUAD.map(([n,p,t])=>({n,p,t})),{n:'You',p:mine,t:points?'faced the vote today':'new to the squad'}].sort((a,b)=>b.p-a.p),me=all.findIndex(x=>x.n==='You')+1;
  $('rose').textContent=points?`That practice was worth ${points} points. You’re number ${me} in your squad this week.`:'Train with people chasing the same thing. They notice when you skip a day.';
  $('squad').innerHTML=all.map(x=>`<li${x.n==='You'?' class="you"':''}>${x.n==='You'?'<i>You</i>':`<img src="/home/cast/f-${x.n.toLowerCase()}.webp" alt="" width="144" height="144">`}<b>${x.n==='You'?'You':x.n}</b><small>${x.t}</small><span>${x.p.toLocaleString('en-US')}</span></li>`).join('')};
-const go=(n,focus)=>{season.dataset.step=n;season.querySelectorAll('.act').forEach(a=>a.hidden=a.dataset.act!=n);season.querySelectorAll('.steps button').forEach(b=>b.dataset.go==n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(n==2)ask();if(n==3)rise();if(n==1&&focus){picks=[];points=0;place()}
+/* The four-dimensional skills map. Levels and show scores here are made up for the demo. */
+const DIMS=[['Read the board','Whoever cooperates first and answers in kind beat every cleverer strategy in both of Robert Axelrod’s game theory tournaments.','https://pubmed.ncbi.nlm.nih.gov/7466396/','Science, 1981',[-.46,-.36,.2]],
+ ['Read the room','People catch a lie only 54% of the time, barely better than a coin flip. So we train the few signals that hold up.','https://pubmed.ncbi.nlm.nih.gov/16859438/','Bond and DePaulo, 2006',[.46,-.34,-.2]],
+ ['Nerve','Five minutes a day of long, slow exhales lifted mood more than mindfulness meditation did in a month-long Stanford study.','https://pubmed.ncbi.nlm.nih.gov/36630953/','Cell Reports Medicine, 2023',[-.42,.42,-.22]],
+ ['On camera','Strangers who watched under 30 seconds of silent video could predict how a teacher would be rated at the end of term.','https://www.apa.org/monitor/mar05/slices','American Psychological Association',[.44,.42,.2]]];
+/* name, dimension, what it is, you today (1 to 5), lean of this skill within its dimension */
+const SKILLS=[['Odds and streaks',0,'See the shape behind luck. One result is noise. A hundred make a pattern.',3,0],['Bet sizing',0,'Go big when you’re sure, small when you’re not, and never risk what you can’t lose.',2,.5],['Game theory',0,'Design deals where lying doesn’t pay.',2,.5],['Coalition math',0,'Find the smallest winning alliance, and the vote that swings it.',3,.5],['Decide on the clock',0,'Know when to stop thinking, before the clock starts.',4,0],['Think backward',0,'Start at the last decision of the game and work back to this one.',1,.5],['Preparation and recall',0,'Study the prices, the rules and the past seasons before you walk in.',4,-.5],['Puzzles',0,'Train the reflexes shows are built on.',3,-.5],
+ ['Spot the anchor',1,'The first number you hear pulls your guess toward it. Notice it, then set your own.',2,-1],['Beat the frame',1,'“You could lose it all” changes how a bet feels, not what it’s worth.',3,-1],['Read a liar',1,'Watch for the few real signals, like a promise nobody asked for.',2,.5],['Rapport',1,'Small favors first, shared ground and matched energy.',4,.5],['Spot the ladder',1,'One small yes makes the next one easier. See it being built under you.',2,0],['Stand against the crowd',1,'The loudest voice at the table is still one player.',3,0],['Negotiation',1,'Make the ask, hold your number, and leave them happy to say yes.',2,0],['Social read',1,'Know who’s with whom, who’s scared and who’s lying to themselves.',3,.5],
+ ['Adrenaline dial',2,'Turn your heart rate down, or up, on purpose.',2,0],['Quiet focus',2,'Hold your attention while the room tries to pull it.',3,-.5],['Pressure calls',2,'Make the clean call with the clock running and the crowd loud.',2,.5],['Bounce back',2,'Lose a round, then come back and play your best.',4,0],
+ ['Your story',3,'A clear, true story a producer can pitch in one sentence.',3,.5],['Energy',3,'Bring the room up without wearing it out.',4,0],['Clarity',3,'Say it once, with no filler and no hedging.',2,0],['Presence',3,'Stillness, eye line, and the pause that makes people lean in.',2,.5],['Voice',3,'Pace, power and confidence in how you sound.',3,0],['Casting know-how',3,'Who casts what, when they cast, and what they’ve picked before.',1,0]].map(([n,d,w,me,k])=>({n,d,w,me,k}));
+/* What each kind of show asks for, 1 to 5: board, room, nerve, camera. Same order as KINDS. */
+const ASKS=[[4,4.5,4,3.5],[2,4.5,2.5,4.5],[3,2,4.5,3.5],[2.5,2,4.5,3],[4,4,5,3],[4.5,1.5,4,3],[3.5,3.5,4,3.5],[1.5,2.5,4.5,5],[4.5,5,3.5,3.5],[2.5,2,4,4],[1.5,2.5,4.5,5],[2.5,4.5,3,4.5],[3,1,5,3],[3.5,4,4,3.5],[2.5,2.5,3.5,4],[4.5,5,4,3]];
+const RATES=['Rough','Learning','Solid','Strong','Ready'],need=s=>clamp(ASKS[ranked[0].i][s.d]+s.k,1,5),miss=s=>need(s)-s.me;
+SKILLS.forEach((s,i)=>{const mates=SKILLS.filter(x=>x.d===s.d),k=mates.indexOf(s),y=1-2*(k+.5)/mates.length,a=k*2.4+s.d,q=Math.sqrt(1-y*y),[cx,cy,cz]=DIMS[s.d][4],R=mates.length>5?.3:.24;s.p=[cx+R*q*Math.cos(a),cy+R*.95*y,cz+R*q*Math.sin(a)]});
+const cv=$('map'),cx2=cv.getContext('2d');let sel=SKILLS[0],yaw=0,aim=null,held=null,touched=false,raf=0,seen=false,W=0,H=0,mapLast=0;
+const turn=a=>{a%=Math.PI*2;return a>Math.PI?a-Math.PI*2:a<-Math.PI?a+Math.PI*2:a};
+const spot=([x,y,z])=>{const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c+z*s,Z0=z*c-x*s,Y=y*.97+Z0*.16,Z=Z0*.97-y*.16,f=1/(1-Z*.42),u=Math.min(W/1.85,H/1.74);return[W/2+X*u*f,H*.5+Y*u*f,f,Z]};
+const draw=()=>{const g=cx2,u=Math.min(W/1.85,H/1.74);g.clearRect(0,0,W,H);const fam='"Schibsted Grotesk",sans-serif';
+ const me=spot([0,0,0]);g.lineWidth=1.2;DIMS.forEach((d,i)=>{const [x,y]=spot(d[4]),on=i===sel.d;g.strokeStyle=on?'#F0F1FAaa':'#8F97CF55';g.beginPath();g.moveTo(me[0],me[1]);g.lineTo(x,y);SKILLS.forEach(s=>{if(s.d===i){const p=spot(s.p);g.moveTo(x,y);g.lineTo(p[0],p[1])}});g.stroke()});
+ g.fillStyle='#F0F1FA';g.beginPath();g.arc(me[0],me[1],u*.028,0,7);g.fill();
+ const ps=SKILLS.map(s=>({s,q:spot(s.p)})).sort((a,b)=>a.q[3]-b.q[3]);
+ for(const {s,q:[x,y,f,z]} of ps){const on=s.d===sel.d,k=u*.0125*f,done=miss(s)<=0,al=(on?1:.62)*clamp(.75+z*.5,.4,1);g.globalAlpha=al;s.at=[x,y];
+  if(s===sel){g.fillStyle='#ffffff2e';g.beginPath();g.arc(x,y,k*need(s)+u*.03,0,7);g.fill()}
+  g.fillStyle='#101850';g.beginPath();g.arc(x,y,k*Math.max(need(s),s.me),0,7);g.fill();
+  g.fillStyle=done?'#83F230':'#F0F1FA';g.beginPath();g.arc(x,y,k*s.me,0,7);g.fill();
+  g.strokeStyle='#83F230';g.lineWidth=Math.max(1.6,u*.0045*f);g.beginPath();g.arc(x,y,k*need(s),0,7);g.stroke()}
+ g.globalAlpha=1;g.textAlign='center';g.textBaseline='middle';
+ const boxes=[],pill=(t,x,y,size,bg,fg)=>{g.font=`600 ${size}px ${fam}`;const w=g.measureText(t).width+size*1.2,h=size*1.75;x=clamp(x,w/2+8,W-w/2-8);
+  /* Labels never cover each other: a later one slides sideways, off the one it hits. */
+  for(const o of boxes)if(Math.abs(o.y-y)<(o.h+h)/2+3&&Math.abs(o.x-x)<(o.w+w)/2+5){const d=(o.w+w)/2+5,go=x<o.x?-1:1,ok=v=>v>w/2+4&&v<W-w/2-4;x=ok(o.x+go*d)?o.x+go*d:o.x-go*d;if(!ok(x))return}
+  y=clamp(y,h/2+8,H-h/2-8);boxes.push({x,y,w,h});g.fillStyle=bg;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,h/2);g.fill();g.fillStyle=fg;g.fillText(t,x,y+1)};
+ const sz=W<480?15:17,[x,y,f]=spot(sel.p),off=u*.0125*f*need(sel)+u*.03+sz*1.15;pill(sel.n,x,y+(sel.p[1]>0?off:-off),sz+1,'#F0F1FA','#0E1545');
+ DIMS.forEach((d,i)=>{if(i===sel.d)return;const [x,y]=spot([d[4][0],d[4][1]+(d[4][1]<0?-.4:.4),d[4][2]]);pill(d[0],x,y,sz,'#0E1545cc','#F0F1FA')})};
+const mapTick=t=>{raf=0;const dt=Math.min(50,t-mapLast||16);mapLast=t;let more=false;if(aim!=null){const d=turn(aim-yaw);yaw+=d*(calm?1:1-Math.exp(-dt/170));if(Math.abs(d)<.003){yaw=aim;aim=null}else more=true}else if(!touched&&!calm&&seen){yaw+=Math.sin(t/2600)*.00022*dt;more=true}draw();if(more&&seen)kick()};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(mapTick)};
+const fit=()=>{const b=cv.getBoundingClientRect();if(!b.width)return;const r=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;cv.width=W*r;cv.height=H*r;cx2.setTransform(r,0,0,r,0,0);kick()};
+new ResizeObserver(fit).observe(cv);new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe(cv);document.fonts&&document.fonts.ready.then(()=>W&&kick());
+const pct=()=>Math.round(SKILLS.reduce((a,s)=>a+Math.min(1,s.me/need(s)),0)/SKILLS.length*100);
+const face=s=>{const [x,,z]=s.p;aim=yaw+turn(Math.atan2(-x,z)-yaw)+(x<0?-.72:.72)};
+const worst=()=>SKILLS.reduce((a,b)=>miss(b)>miss(a)?b:a);
+DIMS.forEach(([n],i)=>{const b=document.createElement('button');b.innerHTML=`${n}<small></small><i></i>`;/* First press: that dimension’s biggest gap. Press again to step through its other skills. */b.onclick=()=>{const m=SKILLS.filter(s=>s.d===i);pick(sel.d===i&&touched?m[(m.indexOf(sel)+1)%m.length]:m.reduce((a,s)=>miss(s)>miss(a)?s:a))};$('dims').append(b)});
+RATES.forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{touched=true;sel.me=k+1;show();$('mapsay').textContent=`${sel.n}: ${n}. ${pct()}% ready for ${ranked[0].n}.`};$('rate').append(b)});
+const show=()=>{const gap=miss(sel);$('ready').innerHTML=`<b>${pct()}%</b><span>ready for<br>${ranked[0].n}</span>`;
+ [...$('dims').children].forEach((b,i)=>{const m=SKILLS.filter(s=>s.d===i),av=f=>m.reduce((a,s)=>a+f(s),0)/m.length*20;b.setAttribute('aria-pressed',i===sel.d);const left=m.filter(s=>miss(s)>0).length;b.querySelector('small').textContent=left?`${m.length-left} of ${m.length} ready`:'All ready';const bar=b.querySelector('i');bar.style.setProperty('--me',av(s=>s.me)+'%');bar.style.setProperty('--need',av(need)+'%')});
+ $('skn').textContent=sel.n;$('skw').textContent=sel.w+(gap<=0?' You’re ready.':sel===worst()?' This is your biggest gap.':'');
+ [...$('rate').children].forEach((b,k)=>b.setAttribute('aria-pressed',k+1===sel.me));const d=DIMS[sel.d];$('sci').innerHTML=`<b>The science.</b> ${d[1]} <a href="${d[2]}">${d[3]}</a>`;kick()};
+const pick=(s,quiet)=>{if(!quiet)touched=true;sel=s;face(s);show();if(!quiet)$('mapsay').textContent=`${s.n}. ${s.w} You: ${RATES[s.me-1]}.`};
+const chart=()=>{pick(worst(),true);fit()};
+$('gap').onclick=()=>pick(worst());
+cv.addEventListener('pointerdown',e=>{held={x:e.clientX,y:e.clientY,yaw,far:0};touched=true;aim=null;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!held)return;const d=e.clientX-held.x;held.far=Math.max(held.far,Math.hypot(d,e.clientY-held.y));yaw=held.yaw+d/(W*.32);kick()});
+cv.addEventListener('pointerup',e=>{if(held&&held.far<8){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const [s,d]=SKILLS.map(s=>[s,Math.hypot(s.at[0]-x,s.at[1]-y)]).sort((a,b)=>a[1]-b[1])[0];if(d<44)pick(s)}held=null});
+cv.addEventListener('pointercancel',()=>held=null);
+const go=(n,focus)=>{season.dataset.step=n;season.querySelectorAll('.act').forEach(a=>a.hidden=a.dataset.act!=n);season.querySelectorAll('.steps button').forEach(b=>b.dataset.go==n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(n==2)chart();if(n==3)ask();if(n==4)rise();if(n==1&&focus){picks=[];points=0;place()}
  if(focus){const r=season.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)season.scrollIntoView({block:'start',behavior:calm?'instant':'smooth'});season.querySelector(`[data-act="${n}"] h3`).focus({preventScroll:true})}};
 season.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)});place();go(1);
 }
